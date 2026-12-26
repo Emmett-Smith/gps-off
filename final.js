@@ -1,0 +1,14 @@
+// One worker of the final test: node final.js track|lost <worker> <of> > file
+const { Rock } = require("./nav.js"), L = require("./load.js"), { fly, pct } = require("./fly.js"), [, , job, w, of, first = 11] = process.argv, base = L.maps(60), U = { mag: { mag: true, gap: 6 }, laser: { laser: true }, both: { mag: true, laser: true } };
+const flip = g => { const d = new g.data.constructor(g.data.length); for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) d[j * g.nx + i] = g.data[j * g.nx + g.nx - 1 - i]; return new Rock.Grid(d, g.nx, g.ny, g.d, g.scale, g.off); };
+const flipAll = m => ({ mag: flip(m.mag), rough: flip(m.rough), dem: flip(m.dem), slope: flip(m.slope) }); let fOld = null;
+const ids = L.meta.missions.map((m, i) => i).filter(i => L.meta.missions[i].flight >= +first && (+first > 10 || L.meta.missions[i].flight <= 10)).filter((_, k) => k % of == w);
+for (const i of ids) { const m = L.mission(i), modern = L.modern(base, m.flight), out = o => console.log(JSON.stringify({ i, flight: m.flight, ...o })), T = Rock.MODERN;
+  if (job === "track") for (const grade of ["drone", "airliner"]) for (const s of [1, 2]) {
+    const J = [["mag-old", base, "mag", {}, 3], ["mag-new", modern, "mag", T, 2], ["laser", base, "laser", {}, 1], ["both-old", base, "both", {}, 1], ["both-new", modern, "both", T, 1]];
+    if (grade === "drone" && s === 1) { fOld = fOld || flipAll(base); J.push(["flip-mag-old", fOld, "mag", {}, 3], ["flip-laser", fOld, "laser", {}, 1], ["flip-mag-new", flipAll(modern), "mag", T, 2], ["comp-mag-new", modern, "mag", T, 2, "comp"]); }
+    for (const [name, mp, u, opt, stride, field] of J) { const r = fly(mp, L.meta.igrf, m, { grade, use: U[u], opt: { ...opt, N: 2000, few: 2000 }, seed: 7000 + 10 * i + s, stride, field: field || "raw" });
+      const f = a => [.1, .25, .5, .75, .9, .95].map(p => Math.round(pct(a, p))), sh = (a, v) => +(a.filter(x => x < v).length / a.length).toFixed(3); out({ name, grade, s, q: f(r.err), dr: f(r.dr), u100: sh(r.err, 100), u1k: sh(r.err, 1000), in95: sh(r.nees, 5.99), end: Math.round(r.err.at(-1)), endDr: Math.round(r.dr.at(-1)) }); } }
+  else { m.n = Math.max(2, m.t.findIndex(t => t > 3600)); if (m.n === 2) m.n = m.t.length; for (const s of [1, 2]) for (const [name, mp, u, opt, stride] of [["laser", base, "laser", {}, 1], ["both-old", base, "both", {}, 1], ["mag-new", modern, "mag", T, 2]]) {
+    const r = fly(mp, L.meta.igrf, m, { use: U[u], lost: true, opt: { ...opt, N: 60000, few: 2000 }, seed: 9000 + 10 * i + s, stride }); let q = r.err.length - 1; while (q >= 0 && r.err[q] < 1000) q--; const n = r.err.length, tt = m.t[Math.min(m.n - 1, Math.round((q + 2) * (m.n - 1) / n))];
+    out({ name, s, found: q < n - 1, min: q < n - 1 ? +(tt / 60).toFixed(1) : null, end: Math.round(r.err.at(-1)), sd: Math.round(r.sd.at(-1)) }); } } }

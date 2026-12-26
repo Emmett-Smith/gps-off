@@ -1,0 +1,6 @@
+const L = require("./load.js"), { fly, pct } = require("./fly.js"); const [, , ids, uses = "mag,laser,both", grade = "drone", optS = "{}", kind = "old"] = process.argv, { Rock } = require("./nav.js");
+const maps = L.maps(60), U = { mag: { mag: true }, laser: { laser: true }, both: { mag: true, laser: true }, none: {} }, opt = JSON.parse(optS);
+const M = ids === "dev" ? L.meta.missions.map((m, i) => i).filter(i => L.meta.missions[i].flight <= 10) : ids.split(",").map(Number);
+for (const u of uses.split(",")) { const all = [], med = [], cov = [], dr = []; let line = "";
+  for (const i of M) { const m = L.mission(i), t = Date.now(), mp = kind === "new" ? L.modern(maps, m.flight) : maps, r = fly(mp, L.meta.igrf, m, { use: U[u], grade, opt: { ...(kind === "new" ? Rock.MODERN : {}), ...opt }, seed: 1 + i }); all.push(...r.err.filter((_, k) => k % 10 === 0)); dr.push(...r.dr.filter((_, k) => k % 10 === 0)); med.push(pct(r.err, .5)); cov.push(r.nees.filter(v => v < 5.99).length / r.nees.length); line += ` ${i}:${pct(r.err, .5).toFixed(0)}/${pct(r.err, .95).toFixed(0)}`; }
+  console.log(u.padEnd(6), "50% " + pct(all, .5).toFixed(0), "90% " + pct(all, .9).toFixed(0), "mission-median median " + pct(med, .5).toFixed(0), "in 95% region " + (cov.reduce((a, b) => a + b) / cov.length).toFixed(2), "| no help 50% " + pct(dr, .5).toFixed(0)); console.log("   ", line); }

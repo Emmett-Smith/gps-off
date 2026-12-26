@@ -1,0 +1,3 @@
+# bash par.sh <uses> <grade> <opts json> : practice missions split over 4 processes, then pooled
+U=$1 G=$2 O=$3 K=${4:-old}; T=$(mktemp -d /tmp/fbr.XXXX); for s in "0,4,8,12,16,20" "1,5,9,13,17,21" "2,6,10,14,18" "3,7,11,15,19"; do node dev.js $s $U $G "$O" $K > $T/${s%%,*} & done; wait
+echo "$U $G $O $K"; cat $T/* | grep -v '^  ' | awk '{split($0,a,"50% ");split(a[2],b," ");split($0,c,"median median ");split(c[2],d," ");split($0,e,"region ");split(e[2],f," "); m+=b[1];p+=b[3];g+=d[1];v+=f[1];n++} END{printf "   50%% %.0f  90%% %.0f  mission median %.0f  in95 %.2f\n",m/n,p/n,g/n,v/n}'; cat $T/* | grep '^  ' | tr -s ' ' '\n' | sort -t: -k1 -n | paste -sd' ' -; rm -r $T
