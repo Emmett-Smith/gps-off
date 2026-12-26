@@ -1,4 +1,4 @@
-const L = require("./load.js"), { fly, pct } = require("./fly.js"); const [, , ids, uses = "mag,laser,both", grade = "drone", optS = "{}", kind = "old"] = process.argv, { Rock } = require("./nav.js");
+const L = require("./load.js"), { fly, pct } = require("./fly.js"); const [, , ids, uses = "mag,laser,both", grade = "drone", optS = "{}", kind = "old"] = process.argv, { Rock } = require("./web/nav.js");
 const maps = L.maps(60), U = { mag: { mag: true }, laser: { laser: true }, both: { mag: true, laser: true }, none: {} }, opt = JSON.parse(optS);
 const M = ids === "dev" ? L.meta.missions.map((m, i) => i).filter(i => L.meta.missions[i].flight <= 10) : ids.split(",").map(Number);
 for (const u of uses.split(",")) { const all = [], med = [], cov = [], dr = []; let line = "";

@@ -110,7 +110,7 @@
     weigh() { const { N, lw, w } = this; let mx = -Infinity, s = 0, q = 0; for (let i = 0; i < N; i++) if (lw[i] > mx) mx = lw[i]; for (let i = 0; i < N; i++) { lw[i] -= mx; s += w[i] = Math.exp(lw[i]); } for (let i = 0; i < N; i++) { w[i] /= s; q += w[i] * w[i]; } this.ess = 1 / q; }
     summary() {
       const { N, x, y, w } = this; let a = 0, b = 0, p = 0, q = 0, c = 0, z = 0, m = 0;
-      for (let i = 0; i < N; i++) { a += w[i] * x[i]; b += w[i] * y[i]; z += w[i] * this.bz[i]; m += w[i] * (this.m0[i] + this.m1[i]); }
+      for (let i = 0; i < N; i++) { a += w[i] * x[i]; b += w[i] * y[i]; z += w[i] * this.bz[i]; m += w[i] * this.m0[i]; }
       for (let i = 0; i < N; i++) { const u = x[i] - a, v = y[i] - b; p += w[i] * u * u; q += w[i] * v * v; c += w[i] * u * v; }
       this.ex = a; this.ey = b; this.pxx = p; this.pyy = q; this.pxy = c; this.sd = Math.sqrt(p + q); this.ez = z; this.em = m;
     }

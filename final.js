@@ -1,5 +1,5 @@
 // One worker of the final test: node final.js track|lost <worker> <of> > file
-const { Rock } = require("./nav.js"), L = require("./load.js"), { fly, pct } = require("./fly.js"), [, , job, w, of, first = 11] = process.argv, base = L.maps(60), U = { mag: { mag: true, gap: 6 }, laser: { laser: true }, both: { mag: true, laser: true } };
+const { Rock } = require("./web/nav.js"), L = require("./load.js"), { fly, pct } = require("./fly.js"), [, , job, w, of, first = 11] = process.argv, base = L.maps(60), U = { mag: { mag: true, gap: 6 }, laser: { laser: true }, both: { mag: true, laser: true } };
 const flip = g => { const d = new g.data.constructor(g.data.length); for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) d[j * g.nx + i] = g.data[j * g.nx + g.nx - 1 - i]; return new Rock.Grid(d, g.nx, g.ny, g.d, g.scale, g.off); };
 const flipAll = m => ({ mag: flip(m.mag), rough: flip(m.rough), dem: flip(m.dem), slope: flip(m.slope) }); let fOld = null;
 const ids = L.meta.missions.map((m, i) => i).filter(i => L.meta.missions[i].flight >= +first && (+first > 10 || L.meta.missions[i].flight <= 10)).filter((_, k) => k % of == w);

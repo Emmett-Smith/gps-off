@@ -1,5 +1,5 @@
 // Flies one mission through the navigator and scores it against the recorded GPS.
-const { Rock } = require("./nav.js");
+const { Rock } = require("./web/nav.js");
 exports.fly = (maps, w, m, { grade = "drone", seed = 1, use = { mag: true, laser: true }, opt = {}, every = 1, lost = false, field = "raw", stride = 1 } = {}) => {
   const mo = Rock.motion(m, grade, seed), nav = new Rock.Navigator(maps, w, grade, { seed: seed + 1000, ...opt }), r = Rock.rng(seed + 5000);
   let dx = m.x[0] + 30 * r.n(), dy = m.y[0] + 30 * r.n(); lost ? nav.startLost((maps.mag.nx - 1) * 250, (maps.mag.ny - 1) * 250) : nav.start(dx, dy, 30);

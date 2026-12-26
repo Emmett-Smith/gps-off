@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPS off: finding a helicopter by the rock below it</title>
+<meta name="description" content="Real survey flights over Colorado's San Juan Mountains, with GPS hidden. A from-scratch navigator finds the helicopter from the shape and magnetism of the ground.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the San Juan Mountains with the helicopter and the navigator's guesses"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header>
+  <h1>GPS off</h1>
+  <p id="sub">A real helicopter flew these Colorado mountains in 2023. Its GPS is hidden. The navigator has to find it from the ground below.</p>
+  <nav><button id="why">How well it works</button></nav>
+</header>
+<section id="now" aria-live="off">
+  <div><span id="k1">Navigator is off by</span><b id="off">-</b><small id="claim"></small></div>
+  <div id="dr"><span>Without the ground</span><b id="lost">-</b><small>motion sensor alone</small></div>
+</section>
+<section id="panel">
+  <div class="row"><button id="lose" class="main">Lose it</button><button id="play" aria-label="Pause">Pause</button>
+    <div class="seg" id="speed" role="group" aria-label="Speed"><button data-v="1">1×</button><button data-v="10" class="on">10×</button><button data-v="60">60×</button></div></div>
+  <label class="sw"><input type="checkbox" id="useL" checked><i></i><span>Laser<small id="lnote">reads the shape of the ground</small></span></label>
+  <label class="sw"><input type="checkbox" id="useM" checked><i></i><span>Magnetometer<small>reads the iron in the rock</small></span></label>
+  <div class="row"><span class="cap">Magnetic map</span><div class="seg" id="map" role="group" aria-label="Magnetic map"><button data-v="old" class="on">1952–86</button><button data-v="new">2023</button></div></div>
+  <div class="row"><span class="cap">Show ground as</span><div class="seg" id="skin" role="group" aria-label="Ground"><button data-v="0" class="on">Photo</button><button data-v="1">Magnetism</button></div></div>
+  <div class="row"><label class="cap" for="flight">Flight</label><select id="flight"></select></div>
+</section>
+<section id="strips">
+  <figure><figcaption><span>Height of the ground</span><em class="a">laser</em><em class="b">map, where it thinks it is</em></figcaption><canvas id="c1"></canvas></figure>
+  <figure><figcaption><span>Magnetic field</span><em class="a">measured</em><em class="b">map, where it thinks it is</em></figcaption><canvas id="c2"></canvas></figure>
+</section>
+<div id="clock"></div>
+<div id="load"><p>Loading the mountains</p><i><b></b></i></div>
+<dialog id="results"><button id="close" aria-label="Close">Close</button><article id="res"></article></dialog>
+<script src="three.js"></script><script src="nav.js"></script><script src="scene.js"></script><script src="results.js"></script><script src="app.js"></script>
+</body>
+</html>

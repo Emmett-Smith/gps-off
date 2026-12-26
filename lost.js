@@ -1,5 +1,5 @@
 // No idea where it is: guesses start spread over the whole 15,000 square km map. How long until it knows?
-const { Rock } = require("./nav.js"), L = require("./load.js"), { fly } = require("./fly.js"); const [, , ids, uses, kind = "old", N = 40000, grade = "drone", seeds = 1, optS = "{}"] = process.argv;
+const { Rock } = require("./web/nav.js"), L = require("./load.js"), { fly } = require("./fly.js"); const [, , ids, uses, kind = "old", N = 40000, grade = "drone", seeds = 1, optS = "{}"] = process.argv;
 const base = L.maps(60), U = { mag: { mag: true }, laser: { laser: true }, both: { mag: true, laser: true } };
 for (const i of ids.split(",").map(Number)) for (let s = 0; s < seeds; s++) { const m = L.mission(i), cut = Math.min(m.n, 3600); m.n = cut; const t = Date.now(), r = fly(kind === "new" ? L.modern(base, m.flight) : base, L.meta.igrf, m, { grade, use: U[uses], lost: true, seed: 50 + i + 1000 * s, opt: { ...(kind === "new" ? Rock.MODERN : {}), N: +N, few: 2000, ...JSON.parse(optS) } });
   // found: from here on, its own stated doubt stays small; right if the truth agrees

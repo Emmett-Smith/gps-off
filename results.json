@@ -1,0 +1,377 @@
+{
+ "track": {
+  "drone mag-old": {
+   "runs": 126,
+   "median": 1784,
+   "range": [
+    1578,
+    2142.5
+   ],
+   "p90": 3641.5,
+   "worst": 9322,
+   "within100": 0.002,
+   "within1km": 0.228,
+   "honest95": 0.937
+  },
+  "drone mag-new": {
+   "runs": 126,
+   "median": 305.5,
+   "range": [
+    287,
+    331
+   ],
+   "p90": 699,
+   "worst": 6098,
+   "within100": 0.087,
+   "within1km": 0.9,
+   "honest95": 0.931
+  },
+  "drone laser": {
+   "runs": 126,
+   "median": 37,
+   "range": [
+    34,
+    56
+   ],
+   "p90": 90.5,
+   "worst": 8573,
+   "within100": 0.787,
+   "within1km": 0.976,
+   "honest95": 0.949
+  },
+  "drone both-old": {
+   "runs": 126,
+   "median": 37,
+   "range": [
+    34,
+    63
+   ],
+   "p90": 90,
+   "worst": 1091,
+   "within100": 0.792,
+   "within1km": 0.987,
+   "honest95": 0.95
+  },
+  "drone both-new": {
+   "runs": 126,
+   "median": 37,
+   "range": [
+    34,
+    55.5
+   ],
+   "p90": 86,
+   "worst": 11695,
+   "within100": 0.822,
+   "within1km": 0.988,
+   "honest95": 0.941
+  },
+  "drone flip-mag-old": {
+   "runs": 63,
+   "median": 9408,
+   "range": [
+    7957,
+    11289
+   ],
+   "p90": 14590,
+   "worst": 31055,
+   "within100": 0,
+   "within1km": 0.012,
+   "honest95": 0.372
+  },
+  "drone flip-laser": {
+   "runs": 63,
+   "median": 12010,
+   "range": [
+    9954,
+    15852
+   ],
+   "p90": 18618,
+   "worst": 41700,
+   "within100": 0,
+   "within1km": 0.006,
+   "honest95": 0.025
+  },
+  "drone flip-mag-new": {
+   "runs": 63,
+   "median": 8075,
+   "range": [
+    6926,
+    11449.5
+   ],
+   "p90": 15039,
+   "worst": 53190,
+   "within100": 0,
+   "within1km": 0.013,
+   "honest95": 0.025
+  },
+  "drone comp-mag-new": {
+   "runs": 63,
+   "median": 314,
+   "range": [
+    279,
+    329
+   ],
+   "p90": 666,
+   "worst": 1900,
+   "within100": 0.092,
+   "within1km": 0.925,
+   "honest95": 0.949
+  },
+  "drone none": {
+   "runs": 126,
+   "median": 7138,
+   "range": [
+    6454,
+    7657.5
+   ],
+   "p90": 10002
+  },
+  "airliner mag-old": {
+   "runs": 126,
+   "median": 732,
+   "range": [
+    614,
+    882.5
+   ],
+   "p90": 1195.5,
+   "worst": 4616,
+   "within100": 0.015,
+   "within1km": 0.663,
+   "honest95": 0.81
+  },
+  "airliner mag-new": {
+   "runs": 126,
+   "median": 140.5,
+   "range": [
+    129,
+    151
+   ],
+   "p90": 281,
+   "worst": 1664,
+   "within100": 0.318,
+   "within1km": 0.974,
+   "honest95": 0.872
+  },
+  "airliner laser": {
+   "runs": 126,
+   "median": 24,
+   "range": [
+    22,
+    30
+   ],
+   "p90": 43,
+   "worst": 331,
+   "within100": 0.959,
+   "within1km": 0.999,
+   "honest95": 0.868
+  },
+  "airliner both-old": {
+   "runs": 126,
+   "median": 24,
+   "range": [
+    22,
+    30
+   ],
+   "p90": 43,
+   "worst": 2474,
+   "within100": 0.954,
+   "within1km": 0.992,
+   "honest95": 0.86
+  },
+  "airliner both-new": {
+   "runs": 126,
+   "median": 23,
+   "range": [
+    22,
+    27
+   ],
+   "p90": 42.5,
+   "worst": 88,
+   "within100": 0.974,
+   "within1km": 1,
+   "honest95": 0.874
+  },
+  "airliner none": {
+   "runs": 126,
+   "median": 1826.5,
+   "range": [
+    1633.5,
+    2206
+   ],
+   "p90": 2942
+  }
+ },
+ "lost": {
+  "laser": {
+   "runs": 126,
+   "found": 122,
+   "share": 0.968,
+   "range": [
+    0.922,
+    1
+   ],
+   "medianMin": 2.8,
+   "within5": 87,
+   "sureWrong": 0
+  },
+  "both-old": {
+   "runs": 126,
+   "found": 123,
+   "share": 0.976,
+   "range": [
+    0.94,
+    1
+   ],
+   "medianMin": 2.3,
+   "within5": 97,
+   "sureWrong": 1
+  },
+  "mag-new": {
+   "runs": 126,
+   "found": 98,
+   "share": 0.778,
+   "range": [
+    0.651,
+    0.88
+   ],
+   "medianMin": 38.55,
+   "within5": 1,
+   "sureWrong": 9
+  }
+ },
+ "perFlight": {
+  "11": {
+   "mag-old": 1227,
+   "mag-new": 340,
+   "laser": 260,
+   "both-old": 235.5,
+   "both-new": 115
+  },
+  "12": {
+   "mag-old": 1041.5,
+   "mag-new": 283,
+   "laser": 114,
+   "both-old": 122,
+   "both-new": 89.5
+  },
+  "13": {
+   "mag-old": 993.5,
+   "mag-new": 460,
+   "laser": 73.5,
+   "both-old": 76,
+   "both-new": 72
+  },
+  "14": {
+   "mag-old": 1532,
+   "mag-new": 302,
+   "laser": 81,
+   "both-old": 86.5,
+   "both-new": 73.5
+  },
+  "15": {
+   "mag-old": 2827,
+   "mag-new": 357.5,
+   "laser": 115,
+   "both-old": 117,
+   "both-new": 100.5
+  },
+  "16": {
+   "mag-old": 1987.5,
+   "mag-new": 276,
+   "laser": 33.5,
+   "both-old": 34,
+   "both-new": 32.5
+  },
+  "17": {
+   "mag-old": 2676,
+   "mag-new": 353.5,
+   "laser": 58,
+   "both-old": 58,
+   "both-new": 54.5
+  },
+  "18": {
+   "mag-old": 2064.5,
+   "mag-new": 315.5,
+   "laser": 38,
+   "both-old": 39,
+   "both-new": 38
+  },
+  "19": {
+   "mag-old": 1974.5,
+   "mag-new": 226.5,
+   "laser": 34,
+   "both-old": 34,
+   "both-new": 31
+  },
+  "20": {
+   "mag-old": 3234,
+   "mag-new": 1701.5,
+   "laser": 33,
+   "both-old": 33,
+   "both-new": 33
+  },
+  "21": {
+   "mag-old": 1677,
+   "mag-new": 361,
+   "laser": 35,
+   "both-old": 34.5,
+   "both-new": 34.5
+  },
+  "22": {
+   "mag-old": 2661.5,
+   "mag-new": 307.5,
+   "laser": 34,
+   "both-old": 34,
+   "both-new": 34.5
+  },
+  "23": {
+   "mag-old": 1454,
+   "mag-new": 299,
+   "laser": 34,
+   "both-old": 33.5,
+   "both-new": 33
+  },
+  "24": {
+   "mag-old": 1545.5,
+   "mag-new": 290,
+   "laser": 38,
+   "both-old": 38.5,
+   "both-new": 37.5
+  },
+  "25": {
+   "mag-old": 2561.5,
+   "mag-new": 335.5,
+   "laser": 32.5,
+   "both-old": 33.5,
+   "both-new": 34
+  },
+  "26": {
+   "mag-old": 2383,
+   "mag-new": 322,
+   "laser": 33,
+   "both-old": 33,
+   "both-new": 32
+  },
+  "27": {
+   "mag-old": 2414,
+   "mag-new": 276,
+   "laser": 32,
+   "both-old": 31.5,
+   "both-new": 32
+  },
+  "28": {
+   "mag-old": 1465.5,
+   "mag-new": 252.5,
+   "laser": 36,
+   "both-old": 36,
+   "both-new": 36.5
+  },
+  "29": {
+   "mag-old": 1356.5,
+   "mag-new": 250,
+   "laser": 33,
+   "both-old": 33.5,
+   "both-new": 33
+  }
+ }
+}

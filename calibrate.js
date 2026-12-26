@@ -1,5 +1,5 @@
 // Learn how wrong the old map and the laser are, from the practice flights only (flights 1 to 10).
-const { Rock } = require("./nav.js"), L = require("./load.js"), maps = L.maps(60), w = L.meta.igrf;
+const { Rock } = require("./web/nav.js"), L = require("./load.js"), maps = L.maps(60), w = L.meta.igrf;
 const RC = +process.argv[2] || 4; maps.rough = Rock.roughness(maps.mag, RC);
 const dev = L.meta.missions.map((m, i) => i).filter(i => L.meta.missions[i].flight <= 10).map(L.mission);
 const rows = dev.map(m => { const e = [], s = [], d = [], t = []; for (let k = 0; k < m.n; k++) { e.push(m.raw[k] - Rock.mainField(w, m.x[k], m.y[k], m.z[k]) - maps.mag.at(m.x[k], m.y[k])); s.push(maps.rough.at(m.x[k], m.y[k])); d.push(k ? Math.hypot(m.x[k] - m.x[k - 1], m.y[k] - m.y[k - 1]) : 0); t.push(k ? m.t[k] - m.t[k - 1] : 0); } return { e, s, d, t }; });

@@ -1,5 +1,5 @@
 // Random search over the magnetic settings, practice flights only. node tune.js <worker> <count>
-const { Rock } = require("./nav.js"), L = require("./load.js"), { fly, pct } = require("./fly.js"), maps = L.maps(60), R = Rock.rng(100 + +process.argv[2]);
+const { Rock } = require("./web/nav.js"), L = require("./load.js"), { fly, pct } = require("./fly.js"), maps = L.maps(60), R = Rock.rng(100 + +process.argv[2]);
 const dev = L.meta.missions.map((m, i) => i).filter(i => L.meta.missions[i].flight <= 10).map(L.mission), pick = a => a[(R.u() * a.length) | 0], rough = {}; for (const c of [2, 4, 8]) rough[c] = Rock.roughness(maps.mag, c);
 const kind = process.argv[4] || "old", T0 = Date.now();
 for (let q = 0; q < +process.argv[3] && Date.now() - T0 < 80000; q++) {

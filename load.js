@@ -1,5 +1,5 @@
 // Loads the maps and missions for Node.
-const fs = require("fs"), path = require("path"), { Rock } = require("./nav.js"), R = f => path.join(__dirname, "data", "raw", f);
+const fs = require("fs"), path = require("path"), { Rock } = require("./web/nav.js"), R = f => path.join(__dirname, "data", "raw", f);
 const bin = (f, T) => { const b = fs.readFileSync(f); return new T(b.buffer, b.byteOffset, b.length / T.BYTES_PER_ELEMENT); };
 exports.maps = (res = 60) => {
   const dem = res === 30 ? new Rock.Grid(bin(R("dem30.i16"), Int16Array), 4600, 3600, 30) : new Rock.Grid(bin(R("dem60.i16"), Int16Array), 2300, 1800, 60, 1, 15);
